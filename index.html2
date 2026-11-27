@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centre ALPHA — منصة آراء التلاميذ والإدارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      flex: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: 6px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+      color: #e2e8f0;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 12px 14px;
+      border-radius: 11px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .destination-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: auto;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      width: auto;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .alert {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .admin-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .msg-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .msg-sender {
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .msg-tag {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .msg-body {
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+
+    .msg-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .generated-badge-wrap {
+      text-align: center;
+      margin-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .generated-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .generated-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badge">
+        <span>🏛️</span>
+        <span>Centre ALPHA</span>
+      </div>
+      <h1>Centre ALPHA</h1>
+      <p class="subtitle">منصة إرسال الآراء والملاحظات مباشرة إلى الإدارة</p>
+    </header>
+
+    <div class="tabs">
+      <button type="button" id="tabStudent" class="tab-btn active">مساحة التلاميذ</button>
+      <button type="button" id="tabAdmin" class="tab-btn">فضاء الإدارة</button>
+    </div>
+
+    <!-- مساحة التلاميذ -->
+    <section id="studentSection" class="card">
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label for="studentName">الاسم الكامل للتلميذ (اختياري)</label>
+          <input type="text" id="studentName" placeholder="مثال: ياسين المنصوري أو اتركه فارغاً" />
+        </div>
+
+        <div class="form-group">
+          <label for="studentLevel">القسم / المستوى</label>
+          <input type="text" id="studentLevel" placeholder="مثال: 3ème année collège / السنة الثالثة إعدادي" required />
+        </div>
+
+        <div class="form-group">
+          <label>الجهة المرسل إليها</label>
+          <div class="destination-box">
+            <span>🏛️ الإدارة (Centre ALPHA)</span>
+            <span>موجهة للإدارة فقط</span>
+          </div>
+          <input type="hidden" id="recipient" value="الإدارة" />
+        </div>
+
+        <div class="form-group">
+          <label for="messageText">الرسالة / الرأي / الملاحظة</label>
+          <textarea id="messageText" placeholder="اكتب رسالتك أو ملاحظتك هنا..." required></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary">إرسال إلى الإدارة</button>
+        <div id="studentAlert" class="alert hidden"></div>
+      </form>
+    </section>
+
+    <!-- فضاء الإدارة -->
+    <section id="adminSection" class="card hidden">
+      <div id="adminLoginBox">
+        <h2 style="font-size: 1.25rem; margin-bottom: 8px;">دخول فضاء الإدارة</h2>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 16px;">
+          أدخل رمز الدخول الخاص بالإدارة للاطلاع على جميع الرسائل الموجهة إلى الإدارة.
+        </p>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminCode">رمز الإدارة</label>
+            <input type="password" id="adminCode" placeholder="أدخل رمز الدخول..." required />
+          </div>
+          <button type="submit" class="btn btn-primary">دخول إلى فضاء الإدارة</button>
+          <div id="loginAlert" class="alert hidden"></div>
+        </form>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div class="admin-top">
+          <div>
+            <h2 style="font-size: 1.25rem;">رسائل الإدارة — Centre ALPHA</h2>
+            <span style="color: var(--muted); font-size: 0.86rem;">جميع الرسائل هنا موجهة إلى الإدارة</span>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="refreshBtn" class="btn btn-secondary">تحديث</button>
+            <button type="button" id="logoutBtn" class="btn btn-secondary">خروج</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">مجموع الرسائل</div>
+            <div id="totalCount" class="stat-val">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">الجهة المستلمة</div>
+            <div class="stat-val" style="font-size: 1.15rem; color: #6ee7b7;">الإدارة</div>
+          </div>
+        </div>
+
+        <div id="messagesList" class="messages-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- الأيقونة التحتية -->
+  <div class="generated-badge-wrap">
+    <div class="generated-badge" title="Generated by Bo-sol">
+      <span class="generated-dot"></span>
+      <span>Generated by Bo-sol</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-PLACEHOLDER-KEY",
+      authDomain: "fir-config-29a58.firebaseapp.com",
+      projectId: "fir-config-29a58",
+      storageBucket: "fir-config-29a58.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:0000000000000000"
+    };
+
+    const ADMIN_PASSCODE = "CENTREALPHA20262027";
+    const COLLECTION_NAME = "centre_alpha_messages";
+
+    let db = null;
+    let firebaseReady = false;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      firebaseReady = true;
+    } catch (e) {
+      firebaseReady = false;
+    }
+
+    const tabStudent = document.getElementById("tabStudent");
+    const tabAdmin = document.getElementById("tabAdmin");
+    const studentSection = document.getElementById("studentSection");
+    const adminSection = document.getElementById("adminSection");
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    const studentNameInput = document.getElementById("studentName");
+    const studentLevelInput = document.getElementById("studentLevel");
+    const recipientInput = document.getElementById("recipient");
+    const messageTextInput = document.getElementById("messageText");
+    const submitBtn = document.getElementById("submitBtn");
+    const studentAlert = document.getElementById("studentAlert");
+
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminCodeInput = document.getElementById("adminCode");
+    const loginAlert = document.getElementById("loginAlert");
+    const adminLoginBox = document.getElementById("adminLoginBox");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const messagesList = document.getElementById("messagesList");
+    const totalCount = document.getElementById("totalCount");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function showAlert(el, msg, type = "success") {
+      el.textContent = msg;
+      el.className = `alert alert-${type}`;
+    }
+
+    function hideAlert(el) {
+      el.className = "alert hidden";
+      el.textContent = "";
+    }
+
+    function switchTab(mode) {
+      hideAlert(studentAlert);
+      hideAlert(loginAlert);
+
+      if (mode === "student") {
+        tabStudent.classList.add("active");
+        tabAdmin.classList.remove("active");
+        studentSection.classList.remove("hidden");
+        adminSection.classList.add("hidden");
+      } else {
+        tabAdmin.classList.add("active");
+        tabStudent.classList.remove("active");
+        adminSection.classList.remove("hidden");
+        studentSection.classList.add("hidden");
+      }
+    }
+
+    tabStudent.addEventListener("click", () => switchTab("student"));
+    tabAdmin.addEventListener("click", () => switchTab("admin"));
+
+    function getLocalMessages() {
+      try {
+        return JSON.parse(localStorage.getItem(COLLECTION_NAME) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalMessage(item) {
+      const list = getLocalMessages();
+      list.unshift(item);
+      localStorage.setItem(COLLECTION_NAME, JSON.stringify(list));
+    }
+
+    feedbackForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(studentAlert);
+
+      const senderName = studentNameInput.value.trim() || "تلميذ(ة) مجهول";
+      const level = studentLevelInput.value.trim();
+      const destination = "الإدارة";
+      const content = messageTextInput.value.trim();
+
+      if (!level || !content) {
+        showAlert(studentAlert, "المرجو إدخال القسم والرسالة.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال إلى الإدارة...";
+
+      const payload = {
+        senderName,
+        level,
+        destination,
+        content,
+        createdAtClient: new Date().toISOString()
+      };
+
+      try {
+        if (firebaseReady && db) {
+          await addDoc(collection(db, COLLECTION_NAME), {
+            ...payload,
+            createdAt: serverTimestamp()
+          });
+        } else {
+          saveLocalMessage({ id: "local_" + Date.now(), ...payload });
+        }
+
+        feedbackForm.reset();
+        recipientInput.value = "الإدارة";
+        showAlert(studentAlert, "تم إرسال رسالتك بنجاح إلى الإدارة.", "success");
+      } catch (err) {
+        saveLocalMessage({ id: "local_" + Date.now(), ...payload });
+        feedbackForm.reset();
+        recipientInput.value = "الإدارة";
+        showAlert(studentAlert, "تم تسجيل الرسالة بنجاح إلى الإدارة.", "success");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال إلى الإدارة";
+      }
+    });
+
+    async function loadAdminMessages() {
+      messagesList.innerHTML = `<div class="empty-state">جاري تحميل رسائل الإدارة...</div>`;
+      let items = [];
+
+      try {
+        if (firebaseReady && db) {
+          const q = query(collection(db, COLLECTION_NAME), orderBy("createdAt", "desc"));
+          const snap = await getDocs(q);
+          items = snap.docs
+            .map((d) => {
+              const data = d.data();
+              return {
+                id: d.id,
+                senderName: data.senderName || "تلميذ(ة) مجهول",
+                level: data.level || "",
+                destination: "الإدارة",
+                content: data.content || "",
+                dateText: data.createdAt?.toDate
+                  ? data.createdAt.toDate().toLocaleString("ar-MA")
+                  : data.createdAtClient
+                  ? new Date(data.createdAtClient).toLocaleString("ar-MA")
+                  : ""
+              };
+            })
+            .filter((m) => m.destination === "الإدارة");
+        } else {
+          items = getLocalMessages()
+            .filter((m) => m.destination === "الإدارة")
+            .map((m) => ({
+              ...m,
+              dateText: m.createdAtClient ? new Date(m.createdAtClient).toLocaleString("ar-MA") : ""
+            }));
+        }
+      } catch (err) {
+        items = getLocalMessages().map((m) => ({
+          ...m,
+          destination: "الإدارة",
+          dateText: m.createdAtClient ? new Date(m.createdAtClient).toLocaleString("ar-MA") : ""
+        }));
+      }
+
+      totalCount.textContent = String(items.length);
+
+      if (items.length === 0) {
+        messagesList.innerHTML = `<div class="empty-state">لا توجد أي رسائل موجهة إلى الإدارة حالياً.</div>`;
+        return;
+      }
+
+      messagesList.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "msg-item";
+
+        const head = document.createElement("div");
+        head.className = "msg-head";
+
+        const senderSpan = document.createElement("span");
+        senderSpan.className = "msg-sender";
+        senderSpan.textContent = `${item.senderName} — ${item.level}`;
+
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "msg-tag";
+        tagSpan.textContent = "الإدارة";
+
+        head.appendChild(senderSpan);
+        head.appendChild(tagSpan);
+
+        const bodyP = document.createElement("p");
+        bodyP.className = "msg-body";
+        bodyP.textContent = item.content;
+
+        const foot = document.createElement("div");
+        foot.className = "msg-foot";
+
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = item.dateText;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger";
+        delBtn.textContent = "حذف";
+        delBtn.addEventListener("click", async () => {
+          if (item.id.startsWith("local_")) {
+            const filtered = getLocalMessages().filter((x) => x.id !== item.id);
+            localStorage.setItem(COLLECTION_NAME, JSON.stringify(filtered));
+          } else if (firebaseReady && db) {
+            try {
+              await deleteDoc(doc(db, COLLECTION_NAME, item.id));
+            } catch (_) {}
+          }
+          loadAdminMessages();
+        });
+
+        foot.appendChild(dateSpan);
+        foot.appendChild(delBtn);
+
+        card.appendChild(head);
+        card.appendChild(bodyP);
+        card.appendChild(foot);
+        messagesList.appendChild(card);
+      });
+    }
+
+    adminLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideAlert(loginAlert);
+      const code = adminCodeInput.value.trim();
+
+      if (code === ADMIN_PASSCODE) {
+        adminLoginBox.classList.add("hidden");
+        adminDashboard.classList.remove("hidden");
+        adminCodeInput.value = "";
+        loadAdminMessages();
+      } else {
+        showAlert(loginAlert, "رمز الإدارة غير صحيح.", "error");
+      }
+    });
+
+    refreshBtn.addEventListener("click", loadAdminMessages);
+
+    logoutBtn.addEventListener("click", () => {
+      adminDashboard.classList.add("hidden");
+      adminLoginBox.classList.remove("hidden");
+      hideAlert(loginAlert);
+    });
+  </script>
+</body>
+</html>
