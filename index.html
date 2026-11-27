@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centre ALPHA — بوابة الآراء المباشرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #182340;
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --accent: #4f7cff;
+      --accent-hover: #3c69f0;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #1a2852 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px rgba(79, 124, 255, 0.28);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .card .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.26);
+    }
+
+    .msg-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .msg-box.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .msg-box.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .feedback-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .feedback-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      background: rgba(79, 124, 255, 0.16);
+      color: #a5bfff;
+      border: 1px solid rgba(79, 124, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .date-text {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .item-body {
+      font-size: 0.98rem;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .tabs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Centre ALPHA</h1>
+        <p>منصة الآراء والملاحظات المجهولة — تواصل مباشر وآمن</p>
+      </div>
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span>مباشر (Live)</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button id="tabStudent" class="tab-btn active" type="button">مساحة التلاميذ (إرسال رأي)</button>
+      <button id="tabTeacher" class="tab-btn" type="button">فضاء الأساتذة (إسماعيل وأنس)</button>
+    </div>
+
+    <!-- واجهة التلاميذ -->
+    <section id="studentSection" class="card">
+      <h2>أرسل رأيك أو ملاحظتك بسرّية تامة</h2>
+      <p class="subtitle">هويتك لا تُسجَّل. اختر الجهة أو الأستاذ المقصود واكتب رسالتك بوضوح واحترام.</p>
+
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label for="targetSelect">الموجه إليه</label>
+          <select id="targetSelect" required>
+            <option value="">-- اختر الجهة أو الأستاذ --</option>
+            <option value="الأستاذ إسماعيل">الأستاذ إسماعيل</option>
+            <option value="الأستاذ أنس">الأستاذ أنس</option>
+            <option value="الإدارة / Centre ALPHA">الإدارة / Centre ALPHA</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="categorySelect">نوع الملاحظة</label>
+          <select id="categorySelect" required>
+            <option value="اقتراح تحسين">اقتراح تحسين</option>
+            <option value="ملاحظة حول الدروس">ملاحظة حول الدروس</option>
+            <option value="استفسار أو مساعدة">استفسار أو مساعدة</option>
+            <option value="شكر وتقدير">شكر وتقدير</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="messageInput">محتوى الرأي أو الملاحظة</label>
+          <textarea id="messageInput" maxlength="1000" placeholder="اكتب ملاحظتك أو اقتراحك هنا..." required></textarea>
+        </div>
+
+        <button id="submitBtn" class="btn" type="submit">إرسال الرأي الآن</button>
+        <div id="studentMsg" class="msg-box"></div>
+      </form>
+    </section>
+
+    <!-- فضاء الأساتذة -->
+    <section id="teacherSection" class="hidden">
+      <div id="loginCard" class="card">
+        <h2>دخول الأساتذة (الأستاذ إسماعيل والأستاذ أنس)</h2>
+        <p class="subtitle">أدخل رمز الوصول الخاص بالأساتذة لعرض الآراء الواردة مباشرة.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="accessCodeInput">رمز الوصول</label>
+            <input id="accessCodeInput" type="password" placeholder="أدخل رمز الوصول..." required />
+          </div>
+          <button class="btn" type="submit">فتح لوحة الآراء</button>
+          <div id="loginMsg" class="msg-box"></div>
+        </form>
+      </div>
+
+      <div id="dashboardCard" class="card hidden">
+        <div class="toolbar">
+          <div>
+            <h2>الآراء الواردة لـ Centre ALPHA</h2>
+            <p class="subtitle" style="margin-bottom:0;">تحديث فوري ومباشر من قاعدة البيانات</p>
+          </div>
+          <button id="logoutBtn" class="btn btn-danger" type="button">تسجيل الخروج</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="form-group" style="margin-bottom:0; min-width:220px;">
+            <select id="filterTarget">
+              <option value="ALL">جميع الجهات</option>
+              <option value="الأستاذ إسماعيل">الأستاذ إسماعيل</option>
+              <option value="الأستاذ أنس">الأستاذ أنس</option>
+              <option value="الإدارة / Centre ALPHA">الإدارة / Centre ALPHA</option>
+            </select>
+          </div>
+          <div id="statsCount" class="stats">عدد الآراء: 0</div>
+        </div>
+
+        <div id="feedbackList" class="feedback-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCn8-Hz7fOq399d3yiVb7X4-NGDuDjZoVQ",
+      authDomain: "fir-config-29a58.firebaseapp.com",
+      projectId: "fir-config-29a58",
+      storageBucket: "fir-config-29a58.firebasestorage.app",
+      messagingSenderId: "433870584515",
+      appId: "1:433870584515:web:22ade3588b3da05b014076",
+      measurementId: "G-YJES2WRP11"
+    };
+
+    const TEACHER_ACCESS_CODE = "CENTREALPHA20262027";
+    const COLLECTION_NAME = "centre_alpha_feedback";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const tabStudent = document.getElementById("tabStudent");
+    const tabTeacher = document.getElementById("tabTeacher");
+    const studentSection = document.getElementById("studentSection");
+    const teacherSection = document.getElementById("teacherSection");
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    const targetSelect = document.getElementById("targetSelect");
+    const categorySelect = document.getElementById("categorySelect");
+    const messageInput = document.getElementById("messageInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const studentMsg = document.getElementById("studentMsg");
+
+    const loginCard = document.getElementById("loginCard");
+    const dashboardCard = document.getElementById("dashboardCard");
+    const loginForm = document.getElementById("loginForm");
+    const accessCodeInput = document.getElementById("accessCodeInput");
+    const loginMsg = document.getElementById("loginMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const filterTarget = document.getElementById("filterTarget");
+    const statsCount = document.getElementById("statsCount");
+    const feedbackList = document.getElementById("feedbackList");
+
+    let allItems = [];
+    let unsubscribeSnapshot = null;
+
+    function showMessage(el, text, isError = false) {
+      el.textContent = text;
+      el.className = `msg-box ${isError ? "err" : "ok"}`;
+    }
+
+    function escapeHTML(str = "") {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function formatDate(ts) {
+      if (!ts || typeof ts.toDate !== "function") return "الآن";
+      return ts.toDate().toLocaleString("ar-MA", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    tabStudent.addEventListener("click", () => {
+      tabStudent.classList.add("active");
+      tabTeacher.classList.remove("active");
+      studentSection.classList.remove("hidden");
+      teacherSection.classList.add("hidden");
+    });
+
+    tabTeacher.addEventListener("click", () => {
+      tabTeacher.classList.add("active");
+      tabStudent.classList.remove("active");
+      teacherSection.classList.remove("hidden");
+      studentSection.classList.add("hidden");
+    });
+
+    feedbackForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const target = targetSelect.value.trim();
+      const category = categorySelect.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!target || !message) {
+        showMessage(studentMsg, "المرجو اختيار الجهة وكتابة نص الرأي.", true);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      studentMsg.className = "msg-box";
+
+      try {
+        await addDoc(collection(db, COLLECTION_NAME), {
+          target,
+          category,
+          message,
+          createdAt: serverTimestamp()
+        });
+        feedbackForm.reset();
+        showMessage(studentMsg, "تم إرسال رأيك بنجاح وبشكل مجهول تماماً.", false);
+      } catch (err) {
+        console.error(err);
+        showMessage(studentMsg, "تعذر إرسال الرأي حالياً. تأكد من الاتصال بالأنترنيت.", true);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function renderFeedback() {
+      const selected = filterTarget.value;
+      const filtered = selected === "ALL"
+        ? allItems
+        : allItems.filter(item => item.target === selected);
+
+      statsCount.textContent = `عدد الآراء: ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        feedbackList.innerHTML = `<div class="empty-state">لا توجد آراء مسجلة حالياً في هذا القسم.</div>`;
+        return;
+      }
+
+      feedbackList.innerHTML = filtered.map(item => `
+        <article class="feedback-item">
+          <div class="item-top">
+            <div>
+              <span class="tag">${escapeHTML(item.target || "غير محدد")}</span>
+              <span class="tag">${escapeHTML(item.category || "ملاحظة")}</span>
+            </div>
+            <span class="date-text">${escapeHTML(formatDate(item.createdAt))}</span>
+          </div>
+          <p class="item-body">${escapeHTML(item.message || "")}</p>
+          <button class="btn btn-danger" type="button" data-id="${escapeHTML(item.id)}">حذف</button>
+        </article>
+      `).join("");
+
+      feedbackList.querySelectorAll("[data-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-id");
+          if (!id) return;
+          btn.disabled = true;
+          try {
+            await deleteDoc(doc(db, COLLECTION_NAME, id));
+          } catch (err) {
+            console.error(err);
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    function startLiveListener() {
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      const q = query(collection(db, COLLECTION_NAME), orderBy("createdAt", "desc"));
+      unsubscribeSnapshot = onSnapshot(q, (snapshot) => {
+        allItems = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderFeedback();
+      }, (err) => {
+        console.error(err);
+        feedbackList.innerHTML = `<div class="empty-state">حدث خطأ أثناء تحميل الآراء المباشرة.</div>`;
+      });
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = accessCodeInput.value.trim();
+      if (code === TEACHER_ACCESS_CODE) {
+        loginMsg.className = "msg-box";
+        loginCard.classList.add("hidden");
+        dashboardCard.classList.remove("hidden");
+        accessCodeInput.value = "";
+        startLiveListener();
+      } else {
+        showMessage(loginMsg, "رمز الوصول غير صحيح. المرجو المحاولة مرة أخرى.", true);
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      allItems = [];
+      dashboardCard.classList.add("hidden");
+      loginCard.classList.remove("hidden");
+    });
+
+    filterTarget.addEventListener("change", renderFeedback);
+  </script>
+</body>
+</html>
